@@ -10,7 +10,7 @@ Author: CSU Center for Public History + Digital Humanities
 Author URI: https://csudigitalhumanities.org
 Contributors: ebellempire,cphdh
 Donate link: https://csudigitalhumanities.org/about/donate/
-Tags: placepress, history, public, digital humanities, map, curatescape, blocks, location, tour, post type, walking, leaflet
+Tags: history, map, walking, location, tour
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.2

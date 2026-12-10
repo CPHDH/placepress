@@ -1,6 +1,6 @@
 === PlacePress ===
 Contributors: cphdh,ebellempire
-Tags: placepress, history, public, digital humanities, map, curatescape, blocks, gutenburg, location, tour, post types, walking, leaflet
+Tags: history, map, walking, location, tour
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.2
