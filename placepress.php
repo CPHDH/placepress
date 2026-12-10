@@ -11,9 +11,9 @@ Author URI: https://csudigitalhumanities.org
 Contributors: ebellempire,cphdh
 Donate link: https://csudigitalhumanities.org/about/donate/
 Tags: placepress, history, public, digital humanities, map, curatescape, blocks, location, tour, post type, walking, leaflet
-Requires at least: 5.0
 Tested up to: 7.1
-Requires PHP: 7.4.3
+Requires at least: 6.6
+Requires PHP: 8.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 */

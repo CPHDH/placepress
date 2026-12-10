@@ -110,11 +110,20 @@ function placepress_enqueue_editor_assets()
 {
 
     // Scripts for editor
+    // The build writes blocks.asset.php: the dependencies webpack can see (imports and the
+    // JSX runtime) and a content hash, so browsers fetch a new bundle after each update.
+    // The blocks reach the WordPress packages below through wp.* globals, which webpack
+    // can't see, so they are listed here.
+    $asset_file = dirname(__DIR__) . '/dist/blocks.asset.php';
+    $asset = file_exists($asset_file) ? include $asset_file : array('dependencies' => array(), 'version' => false);
     wp_enqueue_script(
         'placepress_blocks-cgb-block-js',
         plugins_url('/dist/blocks.js', dirname(__FILE__)),
-        array( 'wp-blocks', 'wp-i18n', 'wp-element', 'wp-editor' ),
-        false,
+        array_values(array_unique(array_merge(
+            $asset['dependencies'],
+            array( 'wp-block-editor', 'wp-blocks', 'wp-components', 'wp-core-data', 'wp-data', 'wp-element', 'wp-i18n' )
+        ))),
+        $asset['version'],
         true
     );
 
