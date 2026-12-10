@@ -8,7 +8,7 @@
           "type" : "runScript"
         }
       ],
-      "script" : "#!\/bin\/sh\ncd placepress-blocks\necho \"Building project...\"\nsource ~\/.nvm\/nvm.sh\nnvm use && npm run build\necho \"Copying to SVN trunk...\"\nrsync -a ..\/..\/placepress\/ ~\/Documents\/SVN\/placepress\/trunk\/ --exclude node_modules\necho \"Copying to SVN \\\"next\\\" tag...\"\nrsync -a ..\/..\/placepress\/ ~\/Documents\/SVN\/placepress\/tags\/next --exclude node_modules --exclude '.*'\necho \"Opening SVN directory...\"\nopen ~\/Documents\/SVN\/placepress"
+      "script" : "#!\/bin\/sh\ncd placepress-blocks || exit 1\necho \"Building project...\"\nsource ~\/.nvm\/nvm.sh\nnvm use && npm run build || { echo \"Build failed: nothing copied to SVN.\"; exit 1; }\nSRC=\"$(cd .. && pwd)\/\"\nSVN=~\/Documents\/SVN\/placepress\n# --delete makes each copy identical to the plugin, so removed files don't linger.\n# Hidden files (.git, .nova, .svn, .DS_Store) are excluded, and rsync never deletes\n# excluded files, so the .svn folders survive.\necho \"Copying to SVN trunk...\"\nrsync -a --delete --exclude node_modules --exclude '.*' \"$SRC\" \"$SVN\/trunk\/\"\necho \"Copying to SVN \\\"next\\\" tag...\"\nrsync -a --delete --exclude node_modules --exclude '.*' \"$SRC\" \"$SVN\/tags\/next\/\"\necho \"Opening SVN directory...\"\nopen \"$SVN\""
     },
     "run" : {
       "enabled" : true,
