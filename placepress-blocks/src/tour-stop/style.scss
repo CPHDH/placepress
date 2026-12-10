@@ -1,3 +1,6 @@
+// Shared mixins and global map rules (cgb-scripts used to inject this into every file).
+@use "../common" as *;
+
 .wp-block-placepress-block-tour-stop {
 	.figure-inner {
 		background-color: #000000;

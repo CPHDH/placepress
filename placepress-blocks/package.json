@@ -1,13 +1,12 @@
 {
-	"name": "placepress-blocks-cgb-guten-block",
+	"name": "placepress-blocks",
 	"version": "1.0.0",
 	"private": true,
 	"scripts": {
-		"start": "cgb-scripts start",
-		"build": "cgb-scripts build",
-		"eject": "cgb-scripts eject"
+		"start": "wp-scripts start src/blocks.js --output-path=dist",
+		"build": "wp-scripts build src/blocks.js --output-path=dist"
 	},
-	"dependencies": {
-		"cgb-scripts": "^1.20.0"
+	"devDependencies": {
+		"@wordpress/scripts": "^37.3.0"
 	}
 }

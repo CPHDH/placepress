@@ -50,7 +50,7 @@ function placepress_enqueue_global_assets($hook)
         // Global Styles
         wp_enqueue_style(
             'placepress_blocks-style-css',
-            plugins_url('dist/blocks.style.build.css', dirname(__FILE__)),
+            plugins_url('dist/style-blocks.css', dirname(__FILE__)),
             array( 'wp-editor' )
         );
 
@@ -87,7 +87,7 @@ function placepress_enqueue_global_assets($hook)
             wp_enqueue_style('dashicons');
             wp_enqueue_style(
                 'placepress_blocks-editor-css',
-                plugins_url('dist/blocks.editor.build.css', dirname(__FILE__)),
+                plugins_url('dist/blocks.css', dirname(__FILE__)),
                 array( 'wp-edit-blocks' )
             );
         }
@@ -112,7 +112,7 @@ function placepress_enqueue_editor_assets()
     // Scripts for editor
     wp_enqueue_script(
         'placepress_blocks-cgb-block-js',
-        plugins_url('/dist/blocks.build.js', dirname(__FILE__)),
+        plugins_url('/dist/blocks.js', dirname(__FILE__)),
         array( 'wp-blocks', 'wp-i18n', 'wp-element', 'wp-editor' ),
         false,
         true

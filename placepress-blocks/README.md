@@ -1,37 +1,31 @@
-# PlacePress
+# PlacePress blocks
 
-Keep `cgb-scripts` updated by editing the version in `package.json` then running `npm install`.
+The blocks are built with [`@wordpress/scripts`](https://www.npmjs.com/package/@wordpress/scripts). The Node version is in `.nvmrc`, so run `nvm use` in this folder first.
 
-Use `nvm` to manage the Node version for this project as needed (e.g. `nvm use 14`). Some dependencies are not compatible with some versions of Node.
+## `npm start`
 
-@todo: migrate this build off `cgb-scripts` to `@wordpress/scripts`. `cgb-scripts` last shipped in 2019 and pins `node-sass` 4.14.1, which is the only reason this project is pinned to x64 Node 14 (see `.nvmrc`). Building on a current Node emits a bundle whose failed SCSS modules throw at runtime — it passes `node --check` but breaks block registration in the editor. Migrating swaps in dart-sass and lifts the Node constraint.
+- Development build of `src/blocks.js` into `dist/`, rebuilding whenever a file changes.
 
-Two things to watch when doing it:
+## `npm run build`
 
-- `cgb-scripts` silently injects `src/common.scss` into every `.scss` file (via sass-loader's `data` option). `@wordpress/scripts` will not, so each `style.scss`/`editor.scss` needs an explicit `@use "../common" as *;`.
-- `save()` output must stay byte-identical, or every existing post using these blocks is invalidated. Build both ways and diff the serialized HTML before committing.
+- Production build of `src/blocks.js` into `dist/`.
 
-# Create Guten Block
+## What gets built
 
-This project was bootstrapped with [Create Guten Block](https://github.com/ahmadawais/create-guten-block).
+`dist/` is gitignored but has to ship with the plugin. `src/init.php` enqueues:
 
-Below you will find some information on how to run scripts.
+- `dist/blocks.js`: the editor script for all four blocks
+- `dist/blocks.css`: editor-only styles (from each block's `editor.scss`)
+- `dist/style-blocks.css`: front-end and editor styles (from each block's `style.scss`)
 
-You can find the most recent version of this guide [here](https://github.com/ahmadawais/create-guten-block).
+The `*-rtl.css` and `blocks.asset.php` files are generated too, but aren't used. `placepress.js`, `post-type-blocks.js` and `tile-provider.js` are enqueued straight from `src/` and are not built.
 
-## 👉 `npm start`
+## Updating
 
-- Use to compile and run the block in development mode.
-- Watches for any changes and reports back any errors in your code.
+Run `npm update` for minor updates, or `npm install --save-dev @wordpress/scripts@latest` for a new major, then rebuild. A new major can raise the Node requirement: check the `engines` field in `node_modules/@wordpress/scripts/package.json` and update `.nvmrc` to match.
 
-## 👉 `npm run build`
+## Things to know
 
-- Use to build production code for your block inside `dist` folder.
-- Runs once and reports back the gzip file sizes of the produced code.
-
-## 👉 `npm run eject`
-
-- Use to eject your plugin out of `create-guten-block`.
-- Provides all the configurations so you can customize the project as you want.
-- It's a one-way street, `eject` and you have to maintain everything yourself.
-- You don't normally have to `eject` a project because by ejecting you lose the connection with `create-guten-block` and from there onwards you have to update and maintain all the dependencies on your own.
+- `babel.config.js` keeps JSX compiling to `wp.element.createElement`. The default would make `blocks.js` depend on the `react-jsx-runtime` script, which needs WordPress 6.6+.
+- Every `.scss` file starts with `@use "../common" as *;`. `common.scss` holds mixins but also outputs map styles, which used to be injected into every file by the old build. Keep the `@use` in every file, even ones that don't call a mixin, so the CSS stays the same.
+- `save()` output must stay byte-identical, or every existing post using these blocks shows as invalid. After a build tool change, serialize all four blocks with the old and new bundles and diff the HTML before shipping.

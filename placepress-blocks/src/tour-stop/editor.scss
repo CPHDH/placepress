@@ -1,3 +1,6 @@
+// Shared mixins and global map rules (cgb-scripts used to inject this into every file).
+@use "../common" as *;
+
 .wp-block-placepress-block-tour-stop {
 	.pp-tour-stop-section-header-container .pp-tour-stop-title .wp-block {
 		max-width: none;
