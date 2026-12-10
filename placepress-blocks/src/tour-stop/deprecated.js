@@ -64,6 +64,8 @@ const v1_3 = {
 		},
 	},
 	save(props) {
+		const { attributes } = props;
+
 		return (
 			<div
 				className={props.className}
