@@ -1,10 +1,10 @@
 === PlacePress ===
 Contributors: cphdh,ebellempire
 Tags: placepress, history, public, digital humanities, map, curatescape, blocks, gutenburg, location, tour, post types, walking, leaflet
-Tested up to: 7.1
-Stable tag: 1.5.2
 Requires at least: 6.6
+Tested up to: 7.2
 Requires PHP: 8.2
+Stable tag: 1.5.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,6 +33,12 @@ The quickest method for installing PlacePress is:
 [View the FAQ](https://wpplacepress.org/about/faq/) at wpplacepress.org.
 
 == Changelog ==
+= 1.5.3 =
+- Fixes an editor crash (attributes is not defined) when users without the unfiltered_html capability, such as Authors, save a tour
+- Requires WordPress 6.6+ and PHP 8.2+
+- Updated for WordPress version 7.2
+- Updates dev dependencies and env requirements
+
 = 1.5.2 =
 - Support for adding map API keys (Carto and Stadia/Stamen)
 
@@ -164,3 +170,7 @@ The quickest method for installing PlacePress is:
 
 = 1.0 =
 - Initial release.
+
+== Upgrade Notice ==
+= 1.5.3 =
+New minimum requirements: WordPress 6.6+ and PHP 8.2+

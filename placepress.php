@@ -3,7 +3,7 @@
 Plugin Name: PlacePress
 Plugin URI: https://wpplacepress.org
 Description: PlacePress adds Location and Tour post types, structured map blocks (for single and global locations), structured tour stop blocks, and custom taxonomies.
-Version: 1.5.2
+Version: 1.5.3
 Text Domain: wp_placepress
 Domain Path: /languages
 Author: CSU Center for Public History + Digital Humanities
@@ -11,8 +11,8 @@ Author URI: https://csudigitalhumanities.org
 Contributors: ebellempire,cphdh
 Donate link: https://csudigitalhumanities.org/about/donate/
 Tags: placepress, history, public, digital humanities, map, curatescape, blocks, location, tour, post type, walking, leaflet
-Tested up to: 7.1
 Requires at least: 6.6
+Tested up to: 7.2
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
