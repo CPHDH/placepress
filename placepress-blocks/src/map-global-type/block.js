@@ -68,24 +68,6 @@ registerBlockType("placepress/block-map-global-type", {
 			source: "attribute",
 			attribute: "data-zoom",
 		},
-		mb_key: {
-			type: "string",
-			selector: "div.map-pp",
-			source: "attribute",
-			attribute: "data-mb-key",
-		},
-		maki: {
-			type: "string",
-			selector: "div.map-pp",
-			source: "attribute",
-			attribute: "data-zoom", // wrong ("data-maki"), but maki is inert — @todo: delete at the next deprecation
-		},
-		maki_color: {
-			type: "string",
-			selector: "div.map-pp",
-			source: "attribute",
-			attribute: "data-maki-color",
-		},
 		basemap: {
 			type: "string",
 			selector: "div.map-pp",
@@ -109,9 +91,6 @@ registerBlockType("placepress/block-map-global-type", {
 				zoom,
 				lat,
 				lon,
-				mb_key,
-				maki,
-				maki_color,
 				basemap,
 				location_type,
 				location_type_selection,
@@ -424,9 +403,6 @@ registerBlockType("placepress/block-map-global-type", {
 						data-lat={lat}
 						data-lon={lon}
 						data-zoom={zoom}
-						data-mb-key={mb_key}
-						data-maki={maki}
-						data-maki-color={maki_color}
 						data-basemap={basemap}
 						data-type="global"
 						data-location-type={location_type}
@@ -510,8 +486,6 @@ registerBlockType("placepress/block-map-global-type", {
 	},
 	save(props) {
 		const { attributes } = props;
-		// mb_key / maki / maki_color are inert
-		// @todo: delete them and their attribute declarations at the next deprecation.
 		return (
 			<div
 				{...useBlockProps.save({
@@ -526,9 +500,6 @@ registerBlockType("placepress/block-map-global-type", {
 						data-lat={attributes.lat}
 						data-lon={attributes.lon}
 						data-zoom={attributes.zoom}
-						data-mb-key={attributes.mapbox_key}
-						data-maki={attributes.maki_markers}
-						data-maki-color={attributes.maki_markers_color}
 						data-basemap={attributes.basemap}
 						data-type="global"
 						data-location-type={attributes.location_type}
