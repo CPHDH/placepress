@@ -46,7 +46,7 @@ function placepress_header_version($version=0){
      require_once( ABSPATH . 'wp-admin/includes/plugin.php' );
    }
    if(function_exists('get_plugin_data')){
-     $plugin_data = get_plugin_data( __FILE__ );
+     $plugin_data = get_plugin_data( __FILE__, false, false );
      $version=isset($plugin_data["Version"]) ? $plugin_data["Version"] : 0;
    }
  } 
