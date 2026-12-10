@@ -539,6 +539,11 @@ registerBlockType("placepress/block-tour-stop", {
 	save(props) {
 		const { attributes } = props;
 
+		// No pin <svg> here: KSES strips it for users without unfiltered_html, which left
+		// their blocks invalid after every save. placepress_tour_stop_pin_icon() in
+		// filters/filters.php adds it back at render time, as the first child of
+		// .pp-marker-icon-center (placepress.js and style.scss rely on that).
+		// The style is omitted without a background: KSES drops an empty url() too.
 		return (
 			<div
 				{...useBlockProps.save({
@@ -549,7 +554,11 @@ registerBlockType("placepress/block-tour-stop", {
 				<figure>
 					<div
 						class="figure-inner"
-						style={"background-image:url(" + attributes.background + ")"}
+						style={
+							attributes.background
+								? "background-image:url(" + attributes.background + ")"
+								: undefined
+						}
 					>
 						<div
 							class="pp-tour-stop-section-header-container"
@@ -571,18 +580,6 @@ registerBlockType("placepress/block-tour-stop", {
 									attributes.lat && attributes.lon ? "has-map" : "no-map"
 								}`}
 							>
-								<svg
-									aria-hidden="true"
-									role="img"
-									xmlns="http://www.w3.org/2000/svg"
-									width="20"
-									height="20"
-									viewBox="0 0 20 20"
-									class="dashicon dashicons-location"
-								>
-									<path d="M10 2C6.69 2 4 4.69 4 8c0 2.02 1.17 3.71 2.53 4.89.43.37 1.18.96 1.85 1.83.74.97 1.41 2.01 1.62 2.71.21-.7.88-1.74 1.62-2.71.67-.87 1.42-1.46 1.85-1.83C14.83 11.71 16 10.02 16 8c0-3.31-2.69-6-6-6zm0 2.56c1.9 0 3.44 1.54 3.44 3.44S11.9 11.44 10 11.44 6.56 9.9 6.56 8 8.1 4.56 10 4.56z"></path>
-								</svg>
-
 								<span class="onhover">
 									{(attributes.lat &&
 										attributes.lon &&
