@@ -94,24 +94,6 @@ registerBlockType("placepress/block-tour-stop", {
 			source: "text",
 			selector: ".tour-stop-caption-pp",
 		},
-		mb_key: {
-			type: "string",
-			selector: "div.pp-tour-stop-section-header-container",
-			source: "attribute",
-			attribute: "data-mb-key",
-		},
-		maki: {
-			type: "string",
-			selector: "div.pp-tour-stop-section-header-container",
-			source: "attribute",
-			attribute: "data-maki",
-		},
-		maki_color: {
-			type: "string",
-			selector: "div.pp-tour-stop-section-header-container",
-			source: "attribute",
-			attribute: "data-maki-color",
-		},
 		infowindow: {
 			type: "string",
 		},
@@ -557,8 +539,6 @@ registerBlockType("placepress/block-tour-stop", {
 	save(props) {
 		const { attributes } = props;
 
-		// mb_key / maki / maki_color are inert
-		// @todo: delete them and their attribute declarations at the next deprecation.
 		return (
 			<div
 				{...useBlockProps.save({
@@ -578,9 +558,6 @@ registerBlockType("placepress/block-tour-stop", {
 							data-lon={attributes.lon}
 							data-zoom={attributes.zoom}
 							data-basemap={attributes.basemap}
-							data-mb-key={attributes.mb_key}
-							data-maki={attributes.maki}
-							data-maki-color={attributes.maki_color}
 							data-infowindow={
 								attributes.infowindow
 									? encodeURI(
